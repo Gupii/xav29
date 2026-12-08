@@ -54,6 +54,7 @@ const specPrice = document.getElementById("spec-price");
 const specAddBtn = document.getElementById("spec-add-btn");
 
 const spotFitDesc = document.getElementById("spot-fit-desc");
+const resultsCountEl = document.getElementById("results-count");
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
@@ -77,10 +78,15 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
     btn.classList.add("is-active");
     const filter = btn.dataset.filter;
+    let visibleCount = 0;
     document.querySelectorAll(".garment-card").forEach((card) => {
       const show = filter === "all" || filter === card.dataset.status;
       card.classList.toggle("is-hidden", !show);
+      if (show) visibleCount += 1;
     });
+    if (resultsCountEl) {
+      resultsCountEl.textContent = `Results: ${visibleCount} ${visibleCount === 1 ? "item" : "items"}`;
+    }
   });
 });
 
@@ -293,7 +299,7 @@ document.querySelectorAll(".inspect-btn").forEach((btn) => {
     specTitle.textContent = titleEl.textContent.trim();
     specCode.textContent = card.dataset.spec;
     specFit.textContent = card.dataset.fit;
-    if (addBtn) {
+    if (addBtn && !addBtn.disabled && addBtn.dataset.price) {
       specPrice.textContent = addBtn.dataset.oldPrice
         ? `S$${addBtn.dataset.price} (was S$${addBtn.dataset.oldPrice} · ${addBtn.dataset.discount})`
         : `S$${addBtn.dataset.price}`;
