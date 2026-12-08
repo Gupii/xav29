@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKRATWORLD // BRB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background-color: #e8e8e8;
+      color: #1a1a1a;
+      font-family: "DotGothic16", "Space Mono", monospace;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .gate-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .gate-img {
+      width: clamp(260px, 72vw, 720px);
+      height: auto;
+      display: block;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: default;
+    }
+
+    .gate-text {
+      width: 100%;
+      text-align: center;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: #3a3a3a;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #111111;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .ig-link:hover {
+      opacity: 0.65;
+      transform: translateY(-1px);
+    }
+
+    .ig-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Barely-visible corner trigger for mobile owner access */
+    .owner-dot {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      width: 18px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      color: rgba(0, 0, 0, 0.12);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .owner-dot:hover {
+      color: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Hidden Owner Password Modal */
+    .owner-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .owner-modal[hidden] {
+      display: none;
+    }
+
+    .owner-box {
+      width: 100%;
+      max-width: 340px;
+      background: #111114;
+      color: #f5f5f2;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 22px;
+      font-family: "Space Mono", monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .owner-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #a8ff2e;
+    }
+
+    .owner-close {
+      background: none;
+      border: none;
+      color: #f5f5f2;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .owner-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: #1c1c21;
+      color: #f5f5f2;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+    }
+
+    .owner-input:focus {
+      outline: none;
+      border-color: #a8ff2e;
+    }
+
+    .owner-btn {
+      width: 100%;
+      padding: 10px;
+      background: #a8ff2e;
+      color: #09090b;
+      border: none;
+      font-family: "Space Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .owner-btn:hover {
+      background: #f5f5f2;
+    }
+
+    .owner-err {
+      font-size: 0.7rem;
+      color: #ff4d5e;
+      min-height: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <main class="gate-wrap">
+    <img
+      id="gate-trigger"
+      src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/f_auto,q_auto/v1796748464/photo_2026-12-09_00-41-21.png"
+      alt="SKRATWORLD"
+      class="gate-img"
+    />
+
+    <p class="gate-text">*burp* skrating more clothes</p>
+
+    <a
+      href="https://www.instagram.com/skratwrld/?utm_source=ig_web_button_share_sheet"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="ig-link"
+      aria-label="SKRATWORLD on Instagram"
+    >
+      <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"></rect>
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </a>
+  </main>
+
+  <!-- Subtle corner trigger for mobile -->
+  <button id="owner-dot" class="owner-dot" type="button" aria-label="Owner access">&bull;</button>
+
+  <!-- Hidden Owner Unlock Modal -->
+  <div id="owner-modal" class="owner-modal" role="dialog" aria-modal="true" aria-label="Owner access" hidden>
+    <form id="owner-form" class="owner-box">
+      <div class="owner-top">
+        <span>OWNER ACCESS</span>
+        <button id="owner-close" class="owner-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <input
+        id="owner-pass"
+        type="password"
+        class="owner-input"
+        placeholder="Enter passcode"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="owner-btn">UNLOCK SITE &rarr;</button>
+      <p id="owner-err" class="owner-err" role="status"></p>
+    </form>
+  </div>
+
+  <script>
+    const OWNER_PASS = "skrat2026";
+    const TARGET_PAGE = "index.html";
+
+    const gateTrigger = document.getElementById("gate-trigger");
+    const ownerDot = document.getElementById("owner-dot");
+    const modal = document.getElementById("owner-modal");
+    const closeBtn = document.getElementById("owner-close");
+    const form = document.getElementById("owner-form");
+    const passInput = document.getElementById("owner-pass");
+    const errEl = document.getElementById("owner-err");
+
+    let clickCount = 0;
+    let clickTimer = null;
+
+    function openModal() {
+      modal.hidden = false;
+      errEl.textContent = "";
+      passInput.value = "";
+      passInput.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+    }
+
+    // Unlock trigger 1: Click the graphic 3 times quickly
+    gateTrigger.addEventListener("click", () => {
+      clickCount += 1;
+      clearTimeout(clickTimer);
+      if (clickCount >= 3) {
+        clickCount = 0;
+        openModal();
+      } else {
+        clickTimer = setTimeout(() => { clickCount = 0; }, 700);
+      }
+    });
+
+    // Unlock trigger 2: Tap the faint dot in the bottom-right corner
+    ownerDot.addEventListener("click", openModal);
+
+    // Unlock trigger 3: Press Shift + L on desktop
+    document.addEventListener("keydown", (e) => {
+      if (e.shiftKey && e.key.toLowerCase() === "l") openModal();
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passInput.value === OWNER_PASS) {
+        sessionStorage.setItem("skrat_owner_access", "granted");
+        window.location.href = TARGET_PAGE;
+      } else {
+        errEl.textContent = "Wrong passcode.";
+        passInput.value = "";
+        passInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>

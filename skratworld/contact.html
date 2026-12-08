@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKRATWORLD // CONTACT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <img
+    src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796579388/Untitled_1_2.png"
+    alt=""
+    aria-hidden="true"
+    class="bg-layer"
+    decoding="async"
+  />
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <a href="index.html" class="brand" aria-label="SKRATWORLD home">
+      <img
+        src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/w_360,c_limit/f_auto,q_auto/v1795805671/LOGO_DESIGN.png"
+        alt="SKRATWORLD"
+        width="126"
+        height="42"
+        class="logo"
+      />
+    </a>
+
+    <nav class="nav-center" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#options">Options</a>
+      <a href="contact.html" class="is-active">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="shop.html" class="nav-pill">SHOP FOR MORE</a>
+    </div>
+  </header>
+
+  <main class="contact-main">
+    <section class="contact-hero">
+      <span class="hero-badge">&bull; HIT US UP &bull; SINGAPORE CREW</span>
+      <h1>Contact SKRATWORLD.</h1>
+      <p class="hero-desc">
+        Got a question about your order ID, sizing, pickup times, or wanna link up for a session or collab? Drop us a line below—we're a small crew out of Singapore, usually at the park or packing drops, and we'll get back to you within 24 hours.
+      </p>
+    </section>
+
+    <section class="contact-layout">
+      <!-- Direct Channels -->
+      <div class="contact-info-col">
+        <div class="option-card">
+          <span class="opt-tag">01 // DIRECT EMAIL</span>
+          <h3>Orders &amp; Collabs</h3>
+          <p>Include your SKW order ID if you're checking on a reservation or courier drop.</p>
+          <a href="mailto:skratworld.sg@example.com" class="opt-link">skratworld.sg@example.com &rarr;</a>
+        </div>
+
+        <div class="option-card">
+          <span class="opt-tag">02 // SOCIALS &amp; DMS</span>
+          <h3>Instagram / TikTok</h3>
+          <p>Fastest way to catch drop teasers, session clips, or coordinate same-day handoffs.</p>
+          <span class="contact-handle">@skratwrld</span>
+        </div>
+
+        <div class="option-card">
+          <span class="opt-tag">03 // FREE PICKUP</span>
+          <h3>Where to Find Us</h3>
+          <p>Free handoffs by appointment at Lakeside, Jurong Point (East-West side) or Sengkang–Outram (North-East).</p>
+          <span class="contact-handle">SG // EAST-WEST &amp; NORTH-EAST</span>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contact-form" class="contact-form-card">
+        <span class="section-eyebrow">SEND A MESSAGE</span>
+        <h2>Drop Us a Note</h2>
+
+        <label class="field">
+          <span>NAME / HANDLE</span>
+          <input type="text" name="name" placeholder="e.g. Alex / @riderhandle" required />
+        </label>
+
+        <label class="field">
+          <span>EMAIL</span>
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </label>
+
+        <label class="field">
+          <span>TOPIC</span>
+          <select name="topic">
+            <option value="Order / Reservation">Order / Reservation</option>
+            <option value="Free Pickup (EW / NE)">Free Pickup (EW / NE)</option>
+            <option value="Sizing Question">Sizing Question</option>
+            <option value="Collab / Crew Inquiry">Collab / Crew Inquiry</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>MESSAGE</span>
+          <textarea name="message" rows="4" placeholder="Drop your order ID, pickup spot, or question here..." required></textarea>
+        </label>
+
+        <button type="submit" class="btn-pill-primary form-submit">Send Message &rarr;</button>
+        <p id="contact-status" class="contact-status" role="status"></p>
+      </form>
+    </section>
+
+    <div class="bottom-cta">
+      <a href="index.html" class="btn-pill-glass">&larr; Back to Home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 SKRATWORLD // SINGAPORE</span>
+    <span>SCOOTER &amp; STREET APPAREL</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("contact-status");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Message logged. We'll hit you back within 24 hours.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

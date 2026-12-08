@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKRATWORLD // SCOOTER &amp; STREET APPAREL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <img
+    src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796577336/Eastbourne_Skatepark_Scooter_Time.jpg"
+    alt=""
+    aria-hidden="true"
+    class="bg-layer"
+    decoding="async"
+  />
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="brand-link" aria-label="SKRATWORLD home">
+      <img
+        src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/w_360,c_limit/f_auto,q_auto/v1795805671/LOGO_DESIGN.png"
+        alt="SKRATWORLD"
+        width="126"
+        height="42"
+        class="logo-mark"
+      />
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">&larr; HOME</a>
+      <a href="#lineup">01 // DROP</a>
+      <a href="#sizing">02 // SIZING</a>
+      <a href="#park-log">03 // PARK LOG</a>
+      <button id="cart-toggle" class="cart-pill" type="button">
+        BAG (<span id="cart-qty">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="banner">
+      <div class="spec-bar">
+        <span>DECK ANGLE: 83°</span>
+        <span>//</span>
+        <span>COMPRESSION: SCS</span>
+        <span>//</span>
+        <span>TAPE: 7:54 PM</span>
+      </div>
+      <h1>TAKE THE<br />FUCKING RISK<br />AND GET IT</h1>
+      <p class="banner-text">
+        Take the fucking risk and take it to the streets, don't be a cuck. To be fair, I was left unsupervised and out of place.
+      </p>
+      <div class="banner-cta">
+        <a href="#lineup" class="btn-acid">SHOP AVAILABLE PIECES</a>
+        <a href="#sizing" class="btn-outline">SIZE EXAMPLES (S / M / L)</a>
+        <a href="index.html" class="btn-outline">&larr; BACK TO HOME</a>
+      </div>
+    </section>
+
+    <section id="lineup" class="section-block">
+      <div class="section-top">
+        <h2>01 // APPAREL &amp; HARDWARE LINEUP</h2>
+        <div class="filter-bar" role="group" aria-label="Filter items">
+          <button type="button" class="filter-btn is-active" data-filter="all">ALL (6)</button>
+          <button type="button" class="filter-btn" data-filter="available">AVAILABLE (2)</button>
+          <button type="button" class="filter-btn" data-filter="soon">COMING SOON (4)</button>
+        </div>
+      </div>
+
+      <div class="grid-cards">
+        <article
+          class="garment-card"
+          data-status="available"
+          data-spec="280GSM RING-SPUN COTTON // BOX-CUT // SCREENPRINTED IN SG"
+          data-fit="Relaxed drop-shoulder silhouette with ribbed collar that holds shape after repeated washes."
+        >
+          <div class="card-media has-views">
+            <span class="chip">01 // AVAILABLE</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect 1st Come, 1st Serve">SPEC +</button>
+            <div class="card-stage" data-active-view="front" title="Click to cycle views">
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796749498/Screenshot_2026-12-09_005614.png"
+                alt="1st Come, 1st Serve — Front view"
+                width="520"
+                height="520"
+                class="card-img is-active"
+                data-view="front"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796749508/Screenshot_2026-12-09_005626.png"
+                alt="1st Come, 1st Serve — Back view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="back"
+                decoding="async"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796749507/Screenshot_2026-12-09_005630.png"
+                alt="1st Come, 1st Serve — Left view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="left"
+                decoding="async"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796749507/Screenshot_2026-12-09_005619.png"
+                alt="1st Come, 1st Serve — Right view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="right"
+                decoding="async"
+              />
+            </div>
+            <div class="view-toggle" role="group" aria-label="Garment view">
+              <button type="button" class="view-btn is-active" data-set-view="front" aria-pressed="true">FRONT</button>
+              <button type="button" class="view-btn" data-set-view="back" aria-pressed="false">BACK</button>
+              <button type="button" class="view-btn" data-set-view="left" aria-pressed="false">LEFT</button>
+              <button type="button" class="view-btn" data-set-view="right" aria-pressed="false">RIGHT</button>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>1ST COME, 1ST SERVE</h3>
+              <span class="price-group">
+                <span class="card-price">S$25</span>
+                <del class="card-price-old">S$30</del>
+                <span class="card-discount">16% OFF</span>
+              </span>
+            </div>
+            <p class="card-copy">Wear this or tie your hair up. Hair in your face would suck..</p>
+            <div class="size-picker" role="group" aria-label="Choose size">
+              <button type="button" class="sz-btn is-active">S</button>
+              <button type="button" class="sz-btn">M</button>
+              <button type="button" class="sz-btn">L</button>
+            </div>
+            <button
+              type="button"
+              class="btn-cart-add"
+              data-name="1ST COME, 1ST SERVE"
+              data-price="25"
+              data-old-price="30"
+              data-discount="16% OFF"
+            >
+              ADD TO BAG
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="garment-card"
+          data-status="available"
+          data-spec="280GSM RING-SPUN COTTON // BOX-CUT // SCREENPRINTED IN SG"
+          data-fit="Relaxed drop-shoulder silhouette with ribbed collar that holds shape after repeated washes."
+        >
+          <div class="card-media has-views">
+            <span class="chip">02 // AVAILABLE</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect 1st Come, 1st Serve">SPEC +</button>
+            <div class="card-stage" data-active-view="front" title="Click to cycle views">
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796750048/Screenshot_2026-12-09_011223.png"
+                alt="1st Come, 1st Serve — Front view"
+                width="520"
+                height="520"
+                class="card-img is-active"
+                data-view="front"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796750048/Screenshot_2026-12-09_011229.png"
+                alt="1st Come, 1st Serve — Back view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="back"
+                decoding="async"
+              />
+            </div>
+            <div class="view-toggle" role="group" aria-label="Garment view">
+              <button type="button" class="view-btn is-active" data-set-view="front" aria-pressed="true">FRONT</button>
+              <button type="button" class="view-btn" data-set-view="back" aria-pressed="false">BACK</button>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>1ST COME, 1ST SERVE</h3>
+              <span class="card-price">S$40</span>
+            </div>
+            <p class="card-copy">Boxy street silhouette with bold front chest tag and vertical back graphic built for daily park laps.</p>
+            <div class="size-picker" role="group" aria-label="Choose size">
+              <button type="button" class="sz-btn is-active">S</button>
+              <button type="button" class="sz-btn">M</button>
+              <button type="button" class="sz-btn">L</button>
+            </div>
+            <button type="button" class="btn-cart-add" data-name="1ST COME, 1ST SERVE" data-price="40">
+              ADD TO BAG
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="garment-card is-coming-soon"
+          data-status="soon"
+          data-spec="280GSM RING-SPUN COTTON // BOX-CUT // SCREENPRINTED IN SG (COMING SOON)"
+          data-fit="Relaxed drop-shoulder silhouette with ribbed collar that holds shape after repeated washes."
+        >
+          <div class="card-media has-views">
+            <span class="chip chip-soon">03 // COMING SOON</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect 1st Come, 1st Serve">SPEC +</button>
+            <div class="card-stage" data-active-view="front" title="Click to cycle views">
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796237746/Screenshot_2026-12-03_025436.png"
+                alt="1st Come, 1st Serve — Front view"
+                width="520"
+                height="520"
+                class="card-img is-active"
+                data-view="front"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796237756/Screenshot_2026-12-03_025444.png"
+                alt="1st Come, 1st Serve — Back view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="back"
+                decoding="async"
+              />
+            </div>
+            <div class="view-toggle" role="group" aria-label="Garment view">
+              <button type="button" class="view-btn is-active" data-set-view="front" aria-pressed="true">FRONT</button>
+              <button type="button" class="view-btn" data-set-view="back" aria-pressed="false">BACK</button>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>1ST COME, 1ST SERVE</h3>
+              <span class="card-price">S$40</span>
+            </div>
+            <p class="card-copy">Boxy street silhouette with bold front chest tag and vertical back graphic built for daily park laps.</p>
+            <div class="size-picker" role="group" aria-label="Choose size">
+              <button type="button" class="sz-btn is-active">S</button>
+              <button type="button" class="sz-btn">M</button>
+              <button type="button" class="sz-btn">L</button>
+            </div>
+            <button type="button" class="btn-cart-add" disabled style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">
+              UNAVAILABLE
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="garment-card is-coming-soon"
+          data-status="soon"
+          data-spec="280GSM RING-SPUN COTTON // BOX-CUT // SCREENPRINTED IN SG (COMING SOON)"
+          data-fit="Relaxed drop-shoulder silhouette with ribbed collar that holds shape after repeated washes."
+        >
+          <div class="card-media has-views">
+            <span class="chip chip-soon">04 // COMING SOON</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect 1st Come, 1st Serve">SPEC +</button>
+            <div class="card-stage" data-active-view="front" title="Click to cycle views">
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796236784/Screenshot_2026-12-03_023627.png"
+                alt="1st Come, 1st Serve — Front view"
+                width="520"
+                height="520"
+                class="card-img is-active"
+                data-view="front"
+              />
+              <img
+                src="https://res.cloudinary.com/dlxpdulh/image/upload/v1796236794/Screenshot_2026-12-03_023659.png"
+                alt="1st Come, 1st Serve — Back view"
+                width="520"
+                height="520"
+                class="card-img"
+                data-view="back"
+                decoding="async"
+              />
+            </div>
+            <div class="view-toggle" role="group" aria-label="Garment view">
+              <button type="button" class="view-btn is-active" data-set-view="front" aria-pressed="true">FRONT</button>
+              <button type="button" class="view-btn" data-set-view="back" aria-pressed="false">BACK</button>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>1ST COME, 1ST SERVE</h3>
+              <span class="card-price">S$40</span>
+            </div>
+            <p class="card-copy">Boxy street silhouette with bold front chest tag and vertical back graphic built for daily park laps.</p>
+            <div class="size-picker" role="group" aria-label="Choose size">
+              <button type="button" class="sz-btn is-active">S</button>
+              <button type="button" class="sz-btn">M</button>
+              <button type="button" class="sz-btn">L</button>
+            </div>
+            <button type="button" class="btn-cart-add" disabled style="opacity: 0.5; cursor: not-allowed; pointer-events: none;">
+              UNAVAILABLE
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="garment-card is-coming-soon"
+          data-status="soon"
+          data-spec="100% HEAVY ACRYLIC KNIT // WOVEN STENCIL TAB // ONE SIZE (COMING SOON)"
+          data-fit="Snug fisherman cuff that sits cleanly above the ears without slipping mid-run."
+        >
+          <div class="card-media">
+            <span class="chip chip-soon">COMING SOON</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect SKRATING, BRB">SPEC +</button>
+            <div class="garment-blueprint">
+              <span class="mystery-mark" aria-hidden="true">???</span>
+              <span class="bp-code">SW-AC05 // ONE SIZE</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>SKRATING, BRB</h3>
+              <span class="card-price">TBA</span>
+            </div>
+            <p class="card-copy">Guess it!</p>
+            <button type="button" class="btn-notify" data-item="SKRATING, BRB 05">
+              NOTIFY ME ON DROP
+            </button>
+          </div>
+        </article>
+
+        <article
+          class="garment-card is-coming-soon"
+          data-status="soon"
+          data-spec='6" X 24" SILICON CARBIDE SHEET // BUBBLE-FREE PERFORATED BACKING (COMING SOON)'
+          data-fit="Fits street and hybrid scooter decks up to 6-inch width with extra logo cutouts."
+        >
+          <div class="card-media">
+            <span class="chip chip-soon">COMING SOON</span>
+            <button type="button" class="inspect-btn" aria-label="Inspect SKRATING, BRB">SPEC +</button>
+            <div class="garment-blueprint">
+              <span class="mystery-mark" aria-hidden="true">???</span>
+              <span class="bp-code">SW-GR06 // 6" × 24"</span>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-head">
+              <h3>SKRATING, BRB</h3>
+              <span class="card-price">TBA</span>
+            </div>
+            <p class="card-copy">Guess it!</p>
+            <button type="button" class="btn-notify" data-item="SKRATING, BRB 06">
+              NOTIFY ME ON DROP
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sizing" class="section-block">
+      <div class="section-top">
+        <h2>02 // SIZE EXAMPLES &amp; FIT CHART</h2>
+        <span class="code-label">S // M // L REFERENCE (CM)</span>
+      </div>
+
+      <div class="fit-spotlight">
+        <div class="spotlight-frame">
+          <div class="spotlight-stage">
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_840,h_600,g_center,b_transparent/f_auto,q_auto/v1795808330/Size_S_design.png"
+              alt="Size S fit example"
+              width="840"
+              height="600"
+              class="spotlight-img is-active"
+              data-fit-img="S"
+              decoding="async"
+            />
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_840,h_600,g_center,b_transparent/f_auto,q_auto/v1795808338/Size_M_Design.png"
+              alt="Size M fit example"
+              width="840"
+              height="600"
+              class="spotlight-img"
+              data-fit-img="M"
+              decoding="async"
+            />
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_840,h_600,g_center,b_transparent/f_auto,q_auto/v1795808345/Size_L_Design.png"
+              alt="Size L fit example"
+              width="840"
+              height="600"
+              class="spotlight-img"
+              data-fit-img="L"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="spotlight-info">
+          <div>
+            <div class="fit-tabs" role="group" aria-label="Select fit example">
+              <button type="button" class="fit-tab is-active" data-size="S">SIZE S</button>
+              <button type="button" class="fit-tab" data-size="M">SIZE M</button>
+              <button type="button" class="fit-tab" data-size="L">SIZE L</button>
+            </div>
+            <p id="spot-fit-desc" class="fit-desc">
+              SIZE S — Compact boxy cut for a closer street silhouette or riders preferring shorter torso length.
+            </p>
+          </div>
+
+          <table class="fit-table">
+            <thead>
+              <tr>
+                <th>SIZE</th>
+                <th>CHEST (CM)</th>
+                <th>LENGTH (CM)</th>
+                <th>SHOULDER (CM)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row="S" class="is-highlight">
+                <td>S</td>
+                <td>58</td>
+                <td>68</td>
+                <td>54</td>
+              </tr>
+              <tr data-row="M">
+                <td>M</td>
+                <td>61</td>
+                <td>71</td>
+                <td>57</td>
+              </tr>
+              <tr data-row="L">
+                <td>L</td>
+                <td>64</td>
+                <td>74</td>
+                <td>60</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="size-showcase">
+        <button type="button" class="size-card is-active" data-jump-size="S">
+          <div class="size-card-head">
+            <span>SIZE S</span>
+            <small>CROPPED / SNUG</small>
+          </div>
+          <div class="size-img-box">
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_520,h_370,g_center,b_transparent/f_auto,q_auto/v1795808330/Size_S_design.png"
+              alt="Size S graphic preview"
+              width="520"
+              height="370"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </button>
+
+        <button type="button" class="size-card" data-jump-size="M">
+          <div class="size-card-head">
+            <span>SIZE M</span>
+            <small>STANDARD BOXY</small>
+          </div>
+          <div class="size-img-box">
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_520,h_370,g_center,b_transparent/f_auto,q_auto/v1795808338/Size_M_Design.png"
+              alt="Size M graphic preview"
+              width="520"
+              height="370"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </button>
+
+        <button type="button" class="size-card" data-jump-size="L">
+          <div class="size-card-head">
+            <span>SIZE L</span>
+            <small>LOOSE PARK FIT</small>
+          </div>
+          <div class="size-img-box">
+            <img
+              src="https://res.cloudinary.com/dlxpdulh/image/upload/e_trim/c_pad,w_520,h_370,g_center,b_transparent/f_auto,q_auto/v1795808345/Size_L_Design.png"
+              alt="Size L graphic preview"
+              width="520"
+              height="370"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="park-log" class="section-block">
+      <div class="log-panel">
+        <span class="code-label">03 // SESSION NOTES // SINGAPORE</span>
+        <p>
+          Ever wondered how it'd be like to start a brand with your friends? Well take the fucking risk. Either try it or get the shirt.
+        </p>
+        <div id="order-history" class="order-history">
+          <span>No local reservations logged yet.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SKRATWORLD // SINGAPORE</span>
+    <span>SCOOTER &amp; STREET APPAREL</span>
+  </footer>
+
+  <div id="spec-modal" class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-title" hidden>
+    <div class="spec-dialog">
+      <div class="spec-dialog-top">
+        <h2 id="spec-title">ITEM SPEC</h2>
+        <button id="spec-close" class="cart-close" type="button" aria-label="Close spec">&times;</button>
+      </div>
+      <p id="spec-code" class="spec-code"></p>
+      <p id="spec-fit" class="spec-fit"></p>
+      <div class="spec-dialog-footer">
+        <strong id="spec-price" class="card-price"></strong>
+        <button id="spec-add-btn" type="button" class="btn-acid">ADD SELECTED SIZE TO BAG</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping bag">
+    <div class="cart-top">
+      <h2>YOUR BAG</h2>
+      <button id="cart-close" class="cart-close" type="button" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="promo-strip">
+      <span id="promo-label">Add S$100 for FREE SG Courier (S$5 flat below S$100)</span>
+      <div class="promo-bar">
+        <div id="promo-fill" class="promo-fill"></div>
+      </div>
+    </div>
+
+    <ul id="cart-list" class="cart-list">
+      <li class="cart-empty">Your bag is empty.</li>
+    </ul>
+
+    <div class="fulfillment-box">
+      <div class="fulfillment-toggle" role="group" aria-label="Delivery method">
+        <button type="button" class="ff-btn is-active" data-mode="courier">SG COURIER (S$5)</button>
+        <button type="button" class="ff-btn" data-mode="pickup">SPOT PICKUP (FREE)</button>
+      </div>
+      <select id="pickup-spot" class="ff-select" hidden aria-label="Select pickup location">
+        <option value="Lakeside / Jurong Point (East-West)">Lakeside / Jurong Point (East-West)</option>
+        <option value="Sengkang–Outram (North-East)">Sengkang–Outram (North-East)</option>
+      </select>
+      <input id="rider-note" type="text" class="ff-input" placeholder="Optional note (e.g. unit / meetup time)" />
+    </div>
+
+    <div class="cart-bottom">
+      <div class="cart-line">
+        <span>SUBTOTAL</span>
+        <span id="cart-subtotal">S$0</span>
+      </div>
+      <div class="cart-line">
+        <span>DELIVERY</span>
+        <span id="cart-delivery">FREE (S$0)</span>
+      </div>
+      <div class="cart-total-row">
+        <span>TOTAL</span>
+        <strong id="cart-total">S$0</strong>
+      </div>
+      <button id="cart-checkout" class="btn-acid full-w" type="button">RESERVE ORDER</button>
+      <p id="cart-msg" class="cart-msg" role="status"></p>
+      <div id="receipt-box" class="receipt-box">
+        <strong id="receipt-summary"></strong>
+        <button id="copy-order-btn" type="button" class="copy-id-btn">COPY ORDER ID</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      // Update saved localStorage entry for SKW-7400 only
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        const val = localStorage.getItem(key);
+        if (!val || !val.includes("SKW-7400")) continue;
+
+        try {
+          const parsed = JSON.parse(val);
+          if (Array.isArray(parsed)) {
+            let changed = false;
+            parsed.forEach((order) => {
+              if (order && order.id === "SKW-7400") {
+                if (typeof order.fulfillment === "string") {
+                  order.fulfillment = order.fulfillment.replace(
+                    /Pickup @ Somerset Skate Park/g,
+                    "Deliveries + $5"
+                  );
+                }
+                if (typeof order.summary === "string") {
+                  order.summary = order.summary
+                    .replace(/Pickup @ Somerset Skate Park/g, "Deliveries + $5")
+                    .replace(/\(\$40\)/g, "(S$45)");
+                }
+                if (order.total === 40 || order.total === "40" || order.total === "$40") {
+                  order.total = 45;
+                }
+                changed = true;
+              }
+            });
+            if (changed) {
+              localStorage.setItem(key, JSON.stringify(parsed));
+              continue;
+            }
+          }
+        } catch (e) {
+          // Fallback to plain string replacement below
+        }
+
+        const updated = val
+          .replace(/Pickup @ Somerset Skate Park/g, "Deliveries + $5")
+          .replace(/\(\$40\)/g, "(S$45)");
+        if (updated !== val) localStorage.setItem(key, updated);
+      }
+
+      // Patch only the rendered SKW-7400 row in #order-history
+      function patchOrder7400() {
+        const box = document.getElementById("order-history");
+        if (!box) return;
+        const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (
+            node.nodeValue.includes("Pickup @ Somerset Skate Park") ||
+            node.nodeValue.includes("($40)")
+          ) {
+            let el = node.parentElement;
+            while (el && el !== box && !el.textContent.includes("SKW-7400")) {
+              el = el.parentElement;
+            }
+            if (el && el !== box) {
+              node.nodeValue = node.nodeValue
+                .replace(/Pickup @ Somerset Skate Park/g, "Deliveries + $5")
+                .replace(/\(\$40\)/g, "(S$45)");
+            }
+          }
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        patchOrder7400();
+        const box = document.getElementById("order-history");
+        if (box) {
+          new MutationObserver(patchOrder7400).observe(box, {
+            childList: true,
+            subtree: true,
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
