@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X.A Assistant &amp; Carou-Scraper — Complete Guide</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-2: #182030;
+      --border: #253047;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #58a6ff;
+      --accent-2: #a371f7;
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+      --code-bg: #0d1117;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .orb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #8be9fd, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.7);
+    }
+    .brand h1 {
+      font-size: 1.08rem;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 16px 0;
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 14px 8px 6px;
+    }
+    .nav a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav a:hover, .nav a.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .updated-pill {
+      margin-top: 20px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .updated-pill strong { color: var(--accent); }
+
+    /* Main */
+    main {
+      flex: 1;
+      max-width: 960px;
+      padding: 36px 44px 80px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(88, 166, 255, 0.12), rgba(163, 113, 247, 0.10));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 32px;
+    }
+    .hero h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .badge.blue { border-color: rgba(88, 166, 255, 0.45); color: var(--accent); }
+    .badge.green { border-color: rgba(63, 185, 80, 0.45); color: var(--green); }
+    .badge.purple { border-color: rgba(163, 113, 247, 0.45); color: var(--accent-2); }
+    .badge.amber { border-color: rgba(210, 153, 34, 0.45); color: var(--amber); }
+
+    section {
+      margin-bottom: 42px;
+      scroll-margin-top: 24px;
+    }
+    section h2 {
+      font-size: 1.35rem;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section h3 {
+      font-size: 1.03rem;
+      margin: 20px 0 8px 0;
+      color: var(--accent);
+    }
+    p { margin: 8px 0 12px; }
+    ul { padding-left: 20px; margin: 6px 0 14px; }
+    li { margin-bottom: 6px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .card h4 {
+      margin: 0 0 6px 0;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.89rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.84em;
+      color: #a5d6ff;
+    }
+    .callout {
+      padding: 13px 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .callout.tip { border-left: 4px solid var(--green); }
+    .callout.warn { border-left: 4px solid var(--amber); }
+    .callout.info { border-left: 4px solid var(--accent); }
+    .callout strong { color: var(--text); }
+
+    .hidden-by-search { display: none !important; }
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      main { padding: 24px 18px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="orb"></div>
+      <h1>X.A Manual</h1>
+    </div>
+    <p class="subtitle">Desktop AI Assistant + Carou-Scraper</p>
+    <input id="searchInput" class="search-box" type="search" placeholder="Search features, commands, buttons..." />
+
+    <div class="nav">
+      <div class="nav-label">X.A Assistant</div>
+      <a href="#overview">1. Overview &amp; Architecture</a>
+      <a href="#ui-buttons">2. Widget Controls &amp; Buttons</a>
+      <a href="#voice-wake">3. Voice &amp; "Hey X.A" Wake Word</a>
+      <a href="#away-intel">4. Messaging, Calls &amp; Away Intelligence</a>
+      <a href="#carou-messenger">5. Carousell Inbox &amp; Auto-Deal</a>
+
+      <div class="nav-label">Carou-Scraper</div>
+      <a href="#scraper-engine">6. Scraper Pipeline &amp; Smart Filters</a>
+      <a href="#telegram-commands">7. Telegram Channels &amp; Commands</a>
+
+      <div class="nav-label">Reference</div>
+      <a href="#cheat-sheet">8. Voice &amp; Chat Cheat Sheet</a>
+      <a href="#troubleshooting">9. Troubleshooting &amp; Changelog</a>
+    </div>
+
+    <div class="updated-pill">
+      <strong>Last Updated:</strong> Dec 10, 2026<br />
+      Auto-synced with every feature change.
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>X.A Assistant &amp; Carou-Scraper Guide</h2>
+      <p>
+        Everything your always-on-top desktop AI assistant and 24/7 PC-hardware deal sniper can do —
+        all UI buttons, voice commands, Away Mode rules, Auto-Deal safety guards, and Telegram controls in one place.
+      </p>
+      <div class="badge-row">
+        <span class="badge blue">100% Local "Hey X.A" Wake Word</span>
+        <span class="badge purple">Streaming Sentence-by-Sentence Voice</span>
+        <span class="badge green">Local Gemma 27B + Gemini 2nd Opinion</span>
+        <span class="badge amber">Auto-Deal Snipe + Away Intelligence</span>
+      </div>
+    </div>
+
+    <div id="noResults" class="no-results">No matching sections found. Try searching for <code>wake</code>, <code>budget</code>, <code>mute</code>, <code>hdd</code>, or <code>reprice</code>.</div>
+
+    <!-- 1. OVERVIEW -->
+    <section id="overview" data-searchable>
+      <h2>1. Overview &amp; Architecture</h2>
+      <p>Your setup is two tightly connected systems working together on your main desktop (RTX 3090):</p>
+      <div class="grid">
+        <div class="card">
+          <h4>X.A Desktop Assistant</h4>
+          <p>Always-on-top corner orb &amp; floating panel. Sees your monitors, hears <code>"Hey X.A"</code> locally, streams spoken answers, manages WhatsApp/Telegram/Carousell/Discord replies, watches incoming calls, and controls your PC &amp; scraper.</p>
+        </div>
+        <div class="card">
+          <h4>Carou-Scraper Deal Engine</h4>
+          <p>24/7 background sniper scanning Carousell SG, Carousell MY (with landed forwarder + GST pricing), and Facebook Marketplace. Uses local <strong>Gemma 3 27B</strong> on your RTX 3090 for $0 extraction + vision pricing, plus Gemini 2nd-opinion verification on <code>🔥 HITS</code>.</p>
+        </div>
+        <div class="card">
+          <h4>Telegram Bridge &amp; Remote</h4>
+          <p>Control X.A from your phone via Telegram when away, receive live deal cards, teach/reprice parts with one tap, and toggle Auto-Deal budgets anywhere.</p>
+        </div>
+      </div>
+      <div class="callout info">
+        <strong>Independent Operation:</strong> The Carou-Scraper runs as its own background processes (Ollama + API + Telegram Manager + SG/MY/FB bots). It continues running even if you minimize X.A, and you can start/stop the entire stack cleanly from X.A's <code>▶ Scraper</code> / <code>■ Scraper</code> button.
+      </div>
+    </section>
+
+    <!-- 2. UI BUTTONS -->
+    <section id="ui-buttons" data-searchable>
+      <h2>2. Widget Controls &amp; Buttons</h2>
+      <p>Every toggle and button in the X.A corner widget:</p>
+      <table>
+        <thead>
+          <tr><th>Control</th><th>What It Does</th><th>Notes / Defaults</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Mini Orb Mode</strong></td>
+            <td>Collapses the full panel into a lightweight glowing orb in the corner of your screen.</td>
+            <td>Click orb to expand; optimized for smooth, low-CPU rendering.</td>
+          </tr>
+          <tr>
+            <td><strong>See Screen</strong></td>
+            <td>Attaches live screenshots of your monitors to your next question so X.A can see what you're looking at.</td>
+            <td>Resized cleanly before sending; supports dual monitors.</td>
+          </tr>
+          <tr>
+            <td><strong>Voice / Volume Slider</strong></td>
+            <td>Toggles spoken TTS output and adjusts X.A's speaking volume.</td>
+            <td>Starts at <strong>20% volume</strong> by default. Uses fast sentence-by-sentence streaming speech.</td>
+          </tr>
+          <tr>
+            <td><strong>Wake Word (Hands-Free)</strong></td>
+            <td>Listens 24/7 for <code>"Hey X.A"</code> locally on CPU using your custom ONNX model.</td>
+            <td><strong>$0 API credits</strong> while waiting. Only records &amp; calls Gemini after wake word triggers.</td>
+          </tr>
+          <tr>
+            <td><strong>Auto-Reply</strong></td>
+            <td>Enables unattended auto-replies for WhatsApp, Telegram, and Carousell when you don't respond within the delay window.</td>
+            <td>Respects active chats, Contact Roles (<code>boss</code>/<code>exclude</code>/<code>ignore</code>), and cooldowns.</td>
+          </tr>
+          <tr>
+            <td><strong>Auto: Carou</strong></td>
+            <td>Turns on live Carousell Inbox monitoring &amp; auto-reply (and keeps your Carousell messenger session warm).</td>
+            <td>Does <em>not</em> blindly reply to Telegram scraper groups; only handles real buyer/seller Carousell chats.</td>
+          </tr>
+          <tr>
+            <td><strong>Exclusions</strong></td>
+            <td>Opens the contact exclusion manager to block specific people/groups from auto-reply or mute them.</td>
+            <td>Also controllable by voice/chat (e.g., <em>"mute X"</em>, <em>"mark Y as ignore"</em>).</td>
+          </tr>
+          <tr>
+            <td><strong>▶ Scraper / ■ Scraper</strong></td>
+            <td>Starts or cleanly stops the entire Carou-Scraper stack (Ollama, API receiver, Telegram bot, SG/MY/FB scrapers).</td>
+            <td>Always toggle <code>■</code> then <code>▶</code> after scraper updates to reload new rules.</td>
+          </tr>
+          <tr>
+            <td><strong>Stop / Cancel</strong></td>
+            <td>Immediately interrupts speech or a running request.</td>
+            <td>Safely resumes wake-word listening right after cancelling.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. VOICE & WAKE WORD -->
+    <section id="voice-wake" data-searchable>
+      <h2>3. Voice &amp; "Hey X.A" Wake Word</h2>
+      <ul>
+        <li><strong>Zero-Cost Local Wake Word:</strong> Runs a custom 376 KB ONNX model trained specifically for <code>"Hey X.A"</code> (96.9% unseen-speaker recall, 0.14% false positives). Uses zero Gemini tokens while waiting.</li>
+        <li><strong>Strict False-Trigger Protection:</strong> Requires 3 consecutive high-confidence wake frames (<code>&ge; 0.92</code>) + Silero VAD speech confirmation + RMS energy floor so background TV/music/typing won't wake her.</li>
+        <li><strong>Silero VAD Follow-Up Gate:</strong> After X.A finishes speaking, she listens briefly for a follow-up — gated by Silero VAD so random desk bumps, clicks, or room noise are ignored instead of transcribed into nonsense.</li>
+        <li><strong>Instant Dismiss:</strong> If you accidentally wake her or change your mind, just say <code>"nevermind"</code>, <code>"nothing"</code>, or stay silent — she immediately cancels without sending a request.</li>
+        <li><strong>Streaming Voice Replies:</strong> X.A speaks sentence-by-sentence as she thinks instead of waiting for the entire response to finish, cutting perceived reply latency dramatically.</li>
+      </ul>
+    </section>
+
+    <!-- 4. MESSAGING, CALLS & AWAY INTELLIGENCE -->
+    <section id="away-intel" data-searchable>
+      <h2>4. Messaging, Calls &amp; Away Intelligence Pack</h2>
+      <p>X.A monitors Windows desktop notifications, active WhatsApp/Telegram/Carousell chats, and incoming calls with context-aware intelligence:</p>
+
+      <h3>Contact Roles &amp; Priority</h3>
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Notification Behavior</th><th>Auto-Reply Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>vip</code> (Customers)</td>
+            <td>High-priority alerts &amp; instant summary.</td>
+            <td>Polite, helpful buyer/seller replies when you're away.</td>
+          </tr>
+          <tr>
+            <td><code>boss</code> (Work / Higher-Ups)</td>
+            <td>Immediate high-priority alert (never missed).</td>
+            <td><strong>Never auto-replies</strong> — always waits for you personally.</td>
+          </tr>
+          <tr>
+            <td><code>friend</code></td>
+            <td>Normal alerts with 3-min anti-nag cooldown.</td>
+            <td>Casual tone if Away Mode is active (or excluded if preferred).</td>
+          </tr>
+          <tr>
+            <td><code>ignore</code></td>
+            <td><strong>100% muted</strong> — never announced, zero AI tokens spent.</td>
+            <td>Never auto-replies. Perfect for noisy friend group chats.</td>
+          </tr>
+          <tr>
+            <td><code>exclude</code></td>
+            <td>Notifies you normally.</td>
+            <td>Blocked from auto-reply.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Smart Guards &amp; Anti-Spam</h3>
+      <ul>
+        <li><strong>Active-Chat Detection:</strong> Before notifying repeatedly or firing an auto-reply, X.A checks if you are already actively messaging that chat and backs off automatically.</li>
+        <li><strong>3-Minute Anti-Nag Cooldown:</strong> If the same person sends 5 rapid texts in a row while you're engaging, X.A won't spam-announce every single message.</li>
+        <li><strong>Group Chat &amp; Identity Awareness:</strong> Knows your own username/handle so she never confuses your own messages with someone else, and doesn't assume random group chat messages are directed at you unless you're <code>@mentioned</code>.</li>
+        <li><strong>Incoming Call Watcher:</strong> Detects live incoming WhatsApp/Telegram call windows (not just text messages) and alerts you immediately.</li>
+        <li><strong>Away Mode &amp; Welcome-Back Briefing:</strong> Tell X.A <em>"I'm away until 8pm doing X"</em> — she holds down the fort, escalates urgent messages to your phone via Telegram, and gives you a concise Welcome-Back summary when you return.</li>
+      </ul>
+    </section>
+
+    <!-- 5. CAROUSELL MESSENGER & AUTO-DEAL -->
+    <section id="carou-messenger" data-searchable>
+      <h2>5. Carousell Inbox &amp; Auto-Deal Snipe</h2>
+      <h3>Carousell Inbox Automation</h3>
+      <ul>
+        <li><strong>Top-5 Recent Focus:</strong> When asked to check Carousell messages, X.A inspects your 5 most recent live inbox rows (<code>div[role="button"]</code>) instead of clicking randomly.</li>
+        <li><strong>Smart Listing State Detection:</strong> Automatically distinguishes <strong>Buy</strong>-enabled listings, <strong>Make Offer</strong>, <strong>Chat-only</strong>, and <strong>Sold / Reserved</strong> items before taking any action.</li>
+      </ul>
+
+      <h3>Auto-Deal Snipe</h3>
+      <p>When a verified SG Carousell <code>🔥 HIT</code> lands within your cash budget, Auto-Deal can automatically open the listing in your persistent Chrome session and send your reservation chat:</p>
+      <div class="callout warn">
+        <strong>Built-in Auto-Deal Safety Guards:</strong>
+        <ul>
+          <li>Respects your live <strong>Max Cash Budget</strong> (default <code>$500 SGD</code>, editable anytime via Telegram or voice).</li>
+          <li>Hard-blocks <strong>WTB / Looking For</strong> posts, <strong>Faulty / Untested</strong> items, standalone <strong>GPU waterblocks/backplates/fans</strong>, <strong>Placeholder $1 / Offer-Me</strong> listings, and ambiguous <strong>Multi-Item Menus</strong>.</li>
+          <li>Never runs on Trial Mode or non-SG listings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. SCRAPER ENGINE -->
+    <section id="scraper-engine" data-searchable>
+      <h2>6. Carou-Scraper Pipeline &amp; Smart Filters</h2>
+      <h3>Two-Stage Local-First AI Pipeline</h3>
+      <ul>
+        <li><strong>Stage 1 (Instant, Local Gemma 3 27B):</strong> Runs on your RTX 3090 (<code>num_ctx=4096</code>) in ~2–5 seconds. Extracts exact desktop parts, strips optional paid add-ons, classifies against 14-day live SG market medians &amp; your taught prices, and posts immediately to Telegram with 0ms cloud wait.</li>
+        <li><strong>Stage 2 (Vision Advisor + Gemini 2nd Opinion):</strong> Local Gemma 3 27B inspects the listing photo + specs (<code>num_ctx=4096</code>, $0 cost) and adds per-part 2026 SG resale quotes, visual mismatch checks (SO-DIMM laptop RAM, empty enclosures, wrong part), and suggested offers. Cloud Gemini is reserved strictly as a 2nd-opinion verifier before promoting deals to <code>🔥 HITS</code>.</li>
+        <li><strong>Priority Sniping:</strong> SG GPUs and <code>🔥 HITS</code> jump to Priority 0 in both the AI queue and Telegram dispatch queue.</li>
+      </ul>
+
+      <h3>Smart False-HIT &amp; Junk Filters</h3>
+      <table>
+        <thead>
+          <tr><th>Filter / Rule</th><th>What It Catches &amp; Does</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Placeholder / Offer-Me Guard</strong></td>
+            <td><code>$1–$10</code>, dummy numbers (<code>$123</code>, <code>$1234</code>, <code>$9999</code>), prices &lt;8% of estimated value, or <code>"offer me"</code> &le; $25 are tagged <code>PLACEHOLDER</code> — never HIT, never pollute medians.</td>
+          </tr>
+          <tr>
+            <td><strong>Optional Paid <code>ADDON: +$X</code> Stripping</strong></td>
+            <td>Strips <code>ADDON:</code> / <code>TOP UP:</code> blocks and <code>+$160</code> / <code>Top up $120</code> lines before Stage 1 so optional SSDs/PSUs aren't bundled into the base asking price.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Item / Garage Sale Menu</strong></td>
+            <td>Listings with 3+ individually priced items (<code>Item A - $200 / Item B - $130</code>) are tagged <code>MULTI_MENU</code> and evaluated per-item instead of summed against the headline price.</td>
+          </tr>
+          <tr>
+            <td><strong>Slow / Bare Green-PCB DDR4 Guard</strong></td>
+            <td>Bare OEM <code>2133 / 2400 / 2666MHz</code> DDR4 without heatsinks/RGB is excluded from gaming DDR4 <code>manual_max_buy</code> HITs (while 3200MHz+ / RGB kits still trigger HITs).</td>
+          </tr>
+          <tr>
+            <td><strong>Secondary &amp; Misc Parts Routing</strong></td>
+            <td>Standalone <strong>Cases, Coolers, PSUs, Fans, Vertical GPU Kits, and Loose HDDs</strong> route to the Misc Parts topic, skip Stage 2, and never trigger <code>🔥 HITS</code>. Full PCs &amp; SSDs stay in Main Feed.</td>
+          </tr>
+          <tr>
+            <td><strong>Hardware &amp; Laptop Guards</strong></td>
+            <td>Blocks laptops, SO-DIMM laptop RAM, OEM office SFF boxes (OptiPlex/EliteDesk/ThinkCentre), empty SSD enclosures (stripping <code>"up to 2TB"</code> spec text), and WTB posts — while protecting desktop GPUs (including Acer Nitro desktop GPUs).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. TELEGRAM CHANNELS & COMMANDS -->
+    <section id="telegram-commands" data-searchable>
+      <h2>7. Telegram Channels &amp; Commands</h2>
+      <h3>Telegram Topic Routing</h3>
+      <ul>
+        <li><strong>Main Feed (pc hardware):</strong> Verified SG desktop PCs, GPUs, CPUs, Motherboards, Gaming RAM, and SSDs.</li>
+        <li><strong>🔥 HITS:</strong> High-margin underpriced flips (verified by Price Rules / Taught Max-Buy / AI 2nd Opinion).</li>
+        <li><strong>Carousell MY:</strong> Malaysian listings with automatic SGD landed cost (forwarder + 9% GST / Pos MY $0 GST).</li>
+        <li><strong>FB Marketplace:</strong> Filtered Facebook Marketplace SG PC hardware listings.</li>
+        <li><strong>Cases / Coolers / PSU / Fans / HDD:</strong> Standalone secondary parts &amp; loose spinning HDDs.</li>
+        <li><strong>Debugging / Legacy:</strong> Pre-8th-gen / DDR3 legacy hardware and borderline rejection audits.</li>
+        <li><strong>Trial Channel:</strong> Sandbox destination when Trial Mode is active.</li>
+      </ul>
+
+      <h3>Slash Commands &amp; Card Buttons</h3>
+      <table>
+        <thead>
+          <tr><th>Command / Button</th><th>Effect</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/autodeal</code> or <code>/autodeal status</code></td>
+            <td>Shows Auto-Deal on/off state and current max cash budget.</td>
+          </tr>
+          <tr>
+            <td><code>/autodeal on</code> / <code>/autodeal off</code></td>
+            <td>Turns automatic HIT sniping on or off immediately.</td>
+          </tr>
+          <tr>
+            <td><code>/budget 400</code> or <code>/maxbuy 400</code></td>
+            <td>Sets the max SGD price Auto-Deal is allowed to snipe.</td>
+          </tr>
+          <tr>
+            <td><strong>💰 Reprice / Teach</strong> (Card Button)</td>
+            <td>
+              Teaches X.A your exact SG resale &amp; HIT prices on the spot:<br />
+              • Single part: <code>price at 80 HIT</code>, <code>market 120 hit 80</code>, <code>clear</code><br />
+              • Bundle: <code>gpu 220, cpu 100, ram 50</code> or <code>6600 xt 220, z370 35</code>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>🤖 Auto-Send Chat</strong> (Card Button)</td>
+            <td>Opens the listing in Chrome and automatically sends your reserve/deposit chat.</td>
+          </tr>
+          <tr>
+            <td><strong>🔇 Mute (@seller)</strong> (Card Button)</td>
+            <td>Permanently mutes a spammy shop/reseller (with one-tap Unmute in Logs).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8. CHEAT SHEET -->
+    <section id="cheat-sheet" data-searchable>
+      <h2>8. Quick Voice &amp; Chat Cheat Sheet</h2>
+      <div class="grid">
+        <div class="card">
+          <h4>Notifications &amp; Messages</h4>
+          <p>
+            <code>"Hey X.A, check my unreads"</code><br />
+            <code>"Check my Carousell messages"</code><br />
+            <code>"Mute [name] / mark [name] as ignore"</code><br />
+            <code>"I'm away until 9pm, handle customers"</code>
+          </p>
+        </div>
+        <div class="card">
+          <h4>Auto-Deal &amp; Scraper</h4>
+          <p>
+            <code>"Set Auto-Deal budget to 400"</code><br />
+            <code>"Turn Auto-Deal off"</code><br />
+            <code>"/budget 500"</code> (in Telegram)<br />
+            <code>"Nevermind"</code> (cancel voice anytime)
+          </p>
+        </div>
+        <div class="card">
+          <h4>Alarms &amp; Screen Help</h4>
+          <p>
+            <code>"Hey X.A, set an alarm for 7am"</code><br />
+            <code>"Look at my screen and explain this"</code><br />
+            <code>"Turn volume to 30%"</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. TROUBLESHOOTING & CHANGELOG -->
+    <section id="troubleshooting" data-searchable>
+      <h2>9. Troubleshooting &amp; Recent Changelog</h2>
+      <ul>
+        <li><strong>Scraper changes didn't take effect?</strong> Click <code>■ Scraper</code>, wait 3 seconds, then click <code>▶ Scraper</code> in X.A to reload all Python workers and Ollama.</li>
+        <li><strong>Stage 2 AI Advice missing on a card?</strong> Both Stage 1 and Stage 2 are locked to <code>num_ctx=4096</code> so Ollama keeps Gemma 3 27B in one VRAM slot without 2048-token image+prompt overflows or reloads.</li>
+        <li><strong>Laptop out of sync?</strong> Run <code>git pull</code> in your laptop's <code>jarvis-assistant</code> folder to pull the latest X.A code (note: run the heavy Carou-Scraper only on your RTX 3090 desktop).</li>
+      </ul>
+
+      <h3>Recent Updates (Dec 10, 2026)</h3>
+      <ul>
+        <li>Bumped Stage 1 &amp; Stage 2 Gemma 3 27B context to <code>4096</code> tokens to eliminate 2048-token vision overflows and truncated JSON advice.</li>
+        <li>Added 4 false-HIT guards: Placeholder <code>$1</code>/Offer-Me detection, Lone PSU/Secondary part HIT block, Bare/Slow <code>&le;2666MHz</code> OEM DDR4 exclusion, and <code>ADDON: +$X</code> stripping before Stage 1.</li>
+        <li>Routed loose spinning HDDs to Misc Parts (<code>63432</code>) while keeping full systems &amp; SSDs in Main Feed.</li>
+        <li>Fixed standalone desktop GPU title immunity &amp; tightened <code>"acer nitro"</code> laptop filter so desktop GPUs (e.g. RTX 5080 / Acer Nitro 9070 XT) are never rejected as laptops.</li>
+        <li>Shipped Streaming Sentence-by-Sentence Voice, 100% local <code>"Hey X.A"</code> wake word, Away Intelligence Pack, and Auto-Deal Snipe.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const sections = Array.from(document.querySelectorAll("section[data-searchable]"));
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      sections.forEach((sec) => {
+        const match = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle("hidden-by-search", !match);
+        if (match) shown++;
+      });
+      noResults.style.display = shown === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
