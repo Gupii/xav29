@@ -346,62 +346,67 @@
 
     <!-- 2. UI BUTTONS -->
     <section id="ui-buttons" data-searchable>
-      <h2>2. Widget Controls &amp; Buttons</h2>
-      <p>Every toggle and button in the X.A corner widget:</p>
+      <h2>2. Widget Controls &amp; Tabbed Control Center</h2>
+      <p>Click the glowing orb to reveal the floating action pills (<code>Talk</code>, <code>Ask</code>, <code>Scraper</code>, <code>Prism</code>, <code>Voice</code>), and click the <strong>⚙ Gear</strong> button to open the redesigned <strong>3-Tab Control Center</strong> with lit-up pill toggles and live hover hints:</p>
       <table>
         <thead>
-          <tr><th>Control</th><th>What It Does</th><th>Notes / Defaults</th></tr>
+          <tr><th>Tab / Location</th><th>Control</th><th>What It Does</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Mini Orb Mode</strong></td>
-            <td>Collapses the full panel into a lightweight glowing orb in the corner of your screen.</td>
-            <td>Click orb to expand; optimized for smooth, low-CPU rendering.</td>
+            <td><strong>Header Bar</strong></td>
+            <td><strong>📖 Guide / Log / Clear / Dim / Hide</strong></td>
+            <td>Opens this live manual in your browser (<code>xav29.com/xa-guide.html</code>), opens debug logs, clears short-term chat memory, toggles low-opacity Dim mode, or hides X.A to tray.</td>
           </tr>
           <tr>
-            <td><strong>See Screen</strong></td>
-            <td>Attaches live screenshots of your monitors to your next question so X.A can see what you're looking at.</td>
-            <td>Resized cleanly before sending; supports dual monitors.</td>
+            <td><strong>⚡ Assistant</strong></td>
+            <td><strong>👁 See Screen (+ Monitor)</strong></td>
+            <td>Attaches live screenshots of your selected monitor(s) to your next question.</td>
           </tr>
           <tr>
-            <td><strong>Voice / Volume Slider</strong></td>
-            <td>Toggles spoken TTS output and adjusts X.A's speaking volume.</td>
-            <td>Starts at <strong>20% volume</strong> by default. Uses fast sentence-by-sentence streaming speech.</td>
+            <td><strong>⚡ Assistant</strong></td>
+            <td><strong>🌐 Search / 🖱 Control / 🛡 Confirm</strong></td>
+            <td>Toggles live Google Search grounding, desktop tool control, and confirmation prompts before risky actions.</td>
           </tr>
           <tr>
-            <td><strong>Wake Word (Hands-Free)</strong></td>
-            <td>Listens 24/7 for <code>"Hey X.A"</code> locally on CPU using your custom ONNX model.</td>
-            <td><strong>$0 API credits</strong> while waiting. Only records &amp; calls Gemini after wake word triggers.</td>
+            <td><strong>⚡ Assistant</strong></td>
+            <td><strong>🎤 Wake ("Hey X.A") / ✨ Orb Roam</strong></td>
+            <td>Toggles 100% local hands-free wake word ($0 API credits while idle) and gentle orb edge-roaming.</td>
           </tr>
           <tr>
-            <td><strong>Auto-Reply</strong></td>
-            <td>Enables unattended auto-replies for WhatsApp, Telegram, and Carousell when you don't respond within the delay window.</td>
-            <td>Respects active chats, Contact Roles (<code>boss</code>/<code>exclude</code>/<code>ignore</code>), and cooldowns.</td>
+            <td><strong>⚡ Assistant</strong></td>
+            <td><strong>Model / Voice / Volume / Test</strong></td>
+            <td>Switches Gemini model, TTS voice, spoken volume (starts at <strong>20%</strong>), and tests alarm audio.</td>
           </tr>
           <tr>
-            <td><strong>Auto: Carou</strong></td>
-            <td>Turns on live Carousell Inbox monitoring &amp; auto-reply (and keeps your Carousell messenger session warm).</td>
-            <td>Does <em>not</em> blindly reply to Telegram scraper groups; only handles real buyer/seller Carousell chats.</td>
+            <td><strong>💬 Auto &amp; Away</strong></td>
+            <td><strong>🔔 Desktop Notifs / ✈ Telegram</strong></td>
+            <td>Announces incoming Windows / Telegram notifications and live incoming calls (respects muted/ignore roles).</td>
           </tr>
           <tr>
-            <td><strong>Exclusions</strong></td>
-            <td>Opens the contact exclusion manager to block specific people/groups from auto-reply or mute them.</td>
-            <td>Also controllable by voice/chat (e.g., <em>"mute X"</em>, <em>"mark Y as ignore"</em>).</td>
+            <td><strong>💬 Auto &amp; Away</strong></td>
+            <td><strong>🛒 Carousell Inbox</strong></td>
+            <td>Monitors your live Carousell buyer/seller inbox &amp; enables Carousell auto-reply (does not spam Telegram groups).</td>
           </tr>
           <tr>
-            <td><strong>▶ Scraper / ■ Scraper</strong></td>
-            <td>Starts or cleanly stops the entire Carou-Scraper stack (Ollama, API receiver, Telegram bot, SG/MY/FB scrapers).</td>
-            <td>Always toggle <code>■</code> then <code>▶</code> after scraper updates to reload new rules.</td>
+            <td><strong>💬 Auto &amp; Away</strong></td>
+            <td><strong>🤖 Auto-Reply / 👀 Screen Watch / Exclude</strong></td>
+            <td>Enables unattended away replies, proactive screen watch, and opens the contact exclusion manager.</td>
           </tr>
           <tr>
-            <td><strong>Guide</strong></td>
-            <td>Opens this live manual (<code>https://xav29.com/xa-guide.html</code>) directly in your web browser.</td>
-            <td>Always up to date whenever features are added or changed.</td>
+            <td><strong>🔥 Scraper &amp; Snipe</strong></td>
+            <td><strong>⚡ Auto-Deal Snipe + Quick Budget</strong></td>
+            <td>Turns automatic SG <code>🔥 HIT</code> sniping ON/OFF and sets your max cash budget (<code>$300</code> / <code>$400</code> / <code>$500</code> / <code>$700</code> / <code>$1000</code>) with one click.</td>
           </tr>
           <tr>
-            <td><strong>Stop / Cancel</strong></td>
-            <td>Immediately interrupts speech or a running request.</td>
-            <td>Safely resumes wake-word listening right after cancelling.</td>
+            <td><strong>🔥 Scraper &amp; Snipe</strong></td>
+            <td><strong>🧪 Trial Run</strong></td>
+            <td>Runs a safe Carou-Scraper trial routed to the Trial Telegram topic.</td>
+          </tr>
+          <tr>
+            <td><strong>Orb Ring</strong></td>
+            <td><strong>▶ Scraper / ■ Scraper &amp; Stop</strong></td>
+            <td>Starts or cleanly stops the entire Carou-Scraper stack, or interrupts X.A mid-speech (safely resuming wake word).</td>
           </tr>
         </tbody>
       </table>
@@ -629,6 +634,7 @@
 
       <h3>Recent Updates (Dec 10, 2026)</h3>
       <ul>
+        <li>Redesigned X.A's settings drawer into a clean <strong>3-Tab Control Center</strong> (<code>⚡ Assistant</code>, <code>💬 Auto &amp; Away</code>, <code>🔥 Scraper &amp; Snipe</code>) with lit-up pill toggles, live hover descriptions, prominent <code>🛒 Carousell Inbox</code> toggle, and 1-click Auto-Deal Snipe + Quick Budget buttons.</li>
         <li>Redirected X.A's <strong>Guide</strong> button to open <code>https://xav29.com/xa-guide.html</code> directly in your browser instead of VS Code.</li>
         <li>Bumped Stage 1 &amp; Stage 2 Gemma 3 27B context to <code>4096</code> tokens to eliminate 2048-token vision overflows and truncated JSON advice.</li>
         <li>Added 4 false-HIT guards: Placeholder <code>$1</code>/Offer-Me detection, Lone PSU/Secondary part HIT block, Bare/Slow <code>&le;2666MHz</code> OEM DDR4 exclusion, and <code>ADDON: +$X</code> stripping before Stage 1.</li>
