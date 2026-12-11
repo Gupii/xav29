@@ -635,6 +635,7 @@
 
       <h3>Recent Updates (Dec 11, 2026)</h3>
       <ul>
+        <li>Added clickbait headline-price override: when a listing puts a fake low headline price (e.g. <code>RM 1,000</code> or <code>$1</code>) but states the real price in the description (<code>Price:\nRM 8899</code>), the scraper now automatically uses the real price (ignoring retail/bought-at prices).</li>
         <li>Fixed Carousell inbox poller mistaking your own outgoing messages / Auto-Message reserve chats as incoming customer messages (now strictly requires a real unread badge + filters outgoing templates).</li>
         <li>Silenced all Laptop / Notebook / Stealth Laptop / SO-DIMM rejections permanently from Telegram Debugging (dropped silently as <code>HARD_JUNK</code>).</li>
         <li>Upgraded Auto-Deal to <strong>DOM-Adaptive Auto-Offer + Reserve Chat</strong> across both Stage 1 &amp; Stage 2 verified SG <code>🔥 HITs</code> (auto-adapts to Buy-enabled vs Chat-only layouts, skips Sold/Reserved) + added instant <strong>1-on-1 Private Telegram DM</strong> and optional <strong><code>ntfy.sh</code> urgent phone pings</strong>.</li>
