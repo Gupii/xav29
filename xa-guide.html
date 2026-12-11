@@ -482,14 +482,15 @@
         <li><strong>Smart Listing State Detection:</strong> Automatically distinguishes <strong>Buy</strong>-enabled listings, <strong>Make Offer</strong>, <strong>Chat-only</strong>, and <strong>Sold / Reserved</strong> items before taking any action.</li>
       </ul>
 
-      <h3>Auto-Deal Snipe</h3>
-      <p>When a verified SG Carousell <code>🔥 HIT</code> lands within your cash budget, Auto-Deal can automatically open the listing in your persistent Chrome session and send your reservation chat:</p>
+      <h3>Auto-Deal Snipe &amp; DOM-Adaptive Auto-Offer</h3>
+      <p>When a verified SG Carousell <code>🔥 HIT</code> lands (either Stage 1 Price Rule OR Stage 2 Gemini-verified) within your cash budget, Auto-Deal automatically opens the listing in Chrome, locates the right Chat button regardless of whether the red <strong>Buy</strong> button is present, sends your reserve chat, AND submits <strong>Make Offer</strong> if available:</p>
       <div class="callout warn">
         <strong>Built-in Auto-Deal Safety Guards:</strong>
         <ul>
-          <li>Respects your live <strong>Max Cash Budget</strong> (default <code>$500 SGD</code>, editable anytime via Telegram or voice).</li>
-          <li>Hard-blocks <strong>WTB / Looking For</strong> posts, <strong>Faulty / Untested</strong> items, standalone <strong>GPU waterblocks/backplates/fans</strong>, <strong>Placeholder $1 / Offer-Me</strong> listings, and ambiguous <strong>Multi-Item Menus</strong>.</li>
-          <li>Never runs on Trial Mode or non-SG listings.</li>
+          <li>Respects your live <strong>Max Cash Budget</strong> (editable anytime via X.A's <code>🔥 Scraper &amp; Snipe</code> tab, Telegram <code>/budget</code>, or voice).</li>
+          <li><strong>Zero brittle pixel coordinates:</strong> Uses Playwright DOM locators so button shifts (Buy vs Chat-only layouts) and ultrawide monitors never break clicking.</li>
+          <li>Hard-blocks <strong>Sold / Reserved</strong>, <strong>WTB / Looking For</strong>, <strong>Faulty / Untested</strong>, standalone <strong>GPU waterblocks/backplates/fans</strong>, <strong>Placeholder $1</strong>, and ambiguous <strong>Multi-Item Menus</strong>.</li>
+          <li><strong>Loud Phone Pings:</strong> Every <code>🔥 HIT</code> fires a 1-on-1 private Telegram DM (so you can assign a custom loud ringtone on your phone) plus optional <code>ntfy.sh</code> Priority-5 urgent push alerts.</li>
         </ul>
       </div>
     </section>
@@ -634,6 +635,7 @@
 
       <h3>Recent Updates (Dec 11, 2026)</h3>
       <ul>
+        <li>Upgraded Auto-Deal to <strong>DOM-Adaptive Auto-Offer + Reserve Chat</strong> across both Stage 1 &amp; Stage 2 verified SG <code>🔥 HITs</code> (auto-adapts to Buy-enabled vs Chat-only layouts, skips Sold/Reserved) + added instant <strong>1-on-1 Private Telegram DM</strong> and optional <strong><code>ntfy.sh</code> urgent phone pings</strong>.</li>
         <li>Fixed Dell XPS / 2-in-1 / touchscreen laptops bypassing the laptop filter via <code>nvme ssd</code> in title, and extended add-on stripping to remove <code>"Also selling ... ($X)"</code> / <code>"Selling separately"</code> cross-sell lines before Stage 1.</li>
         <li>Tightened the WTB / <code>"looking for"</code> filter so seller phrases (<code>"looking for offers"</code>, <code>"FOR SALE"</code>) and rhetorical marketing hooks (<code>"Looking for a reliable GPU...?"</code>) are never false-rejected.</li>
         <li>Extended Bare Green-PCB / OEM RAM protection to <strong>DDR5 &amp; unbranded RAM</strong> (plus a Stage 2 Vision guardrail) so bare green SK Hynix/Samsung/Micron DDR5 sticks never blind-trigger <code>🔥 HIT</code>.</li>
