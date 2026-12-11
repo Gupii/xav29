@@ -299,7 +299,7 @@
     </div>
 
     <div class="updated-pill">
-      <strong>Last Updated:</strong> Dec 10, 2026<br />
+      <strong>Last Updated:</strong> Dec 11, 2026<br />
       Auto-synced with every feature change.
     </div>
   </aside>
@@ -523,8 +523,8 @@
             <td>Listings with 3+ individually priced items (<code>Item A - $200 / Item B - $130</code>) are tagged <code>MULTI_MENU</code> and evaluated per-item instead of summed against the headline price.</td>
           </tr>
           <tr>
-            <td><strong>Slow / Bare Green-PCB DDR4 Guard</strong></td>
-            <td>Bare OEM <code>2133 / 2400 / 2666MHz</code> DDR4 without heatsinks/RGB is excluded from gaming DDR4 <code>manual_max_buy</code> HITs (while 3200MHz+ / RGB kits still trigger HITs).</td>
+            <td><strong>Bare Green-PCB / OEM RAM Guard (DDR4 &amp; DDR5)</strong></td>
+            <td>Bare OEM green-PCB sticks (SK Hynix/Samsung/Micron/Crucial), slow <code>&le;2666MHz</code> DDR4, and unbranded RAM without gaming/RGB/heatsink cues are blocked from Stage 1 <code>manual_max_buy</code> HITs and checked by Stage 2 Vision (which also blocks green-PCB sticks from <code>🔥 HITS</code>). Gaming/RGB kits still trigger HITs normally.</td>
           </tr>
           <tr>
             <td><strong>Secondary &amp; Misc Parts Routing</strong></td>
@@ -630,6 +630,11 @@
         <li><strong>Scraper changes didn't take effect?</strong> Click <code>■ Scraper</code>, wait 3 seconds, then click <code>▶ Scraper</code> in X.A to reload all Python workers and Ollama.</li>
         <li><strong>Stage 2 AI Advice missing on a card?</strong> Both Stage 1 and Stage 2 are locked to <code>num_ctx=4096</code> so Ollama keeps Gemma 3 27B in one VRAM slot without 2048-token image+prompt overflows or reloads.</li>
         <li><strong>Laptop out of sync?</strong> Run <code>git pull</code> in your laptop's <code>jarvis-assistant</code> folder to pull the latest X.A code (note: run the heavy Carou-Scraper only on your RTX 3090 desktop).</li>
+      </ul>
+
+      <h3>Recent Updates (Dec 11, 2026)</h3>
+      <ul>
+        <li>Extended Bare Green-PCB / OEM RAM protection to <strong>DDR5 &amp; unbranded RAM</strong> (plus a Stage 2 Vision guardrail) so bare green SK Hynix/Samsung/Micron DDR5 sticks never blind-trigger <code>🔥 HIT</code>.</li>
       </ul>
 
       <h3>Recent Updates (Dec 10, 2026)</h3>
