@@ -299,7 +299,7 @@
     </div>
 
     <div class="updated-pill">
-      <strong>Last Updated:</strong> Dec 11, 2026<br />
+      <strong>Last Updated:</strong> Dec 13, 2026<br />
       Auto-synced with every feature change.
     </div>
   </aside>
@@ -631,6 +631,13 @@
         <li><strong>Scraper changes didn't take effect?</strong> Click <code>■ Scraper</code>, wait 3 seconds, then click <code>▶ Scraper</code> in X.A to reload all Python workers and Ollama.</li>
         <li><strong>Stage 2 AI Advice missing on a card?</strong> Both Stage 1 and Stage 2 are locked to <code>num_ctx=4096</code> so Ollama keeps Gemma 3 27B in one VRAM slot without 2048-token image+prompt overflows or reloads.</li>
         <li><strong>Laptop out of sync?</strong> Run <code>git pull</code> in your laptop's <code>jarvis-assistant</code> folder to pull the latest X.A code (note: run the heavy Carou-Scraper only on your RTX 3090 desktop).</li>
+      </ul>
+
+      <h3>Recent Updates (Dec 13, 2026)</h3>
+      <ul>
+        <li><strong>FREE High-Value PC/Bundle Jackpot HITs:</strong> Explicit <code>FREE</code> / <code>$0</code> PC systems &amp; multi-part bundles (est. &ge;$150, excluding empty boxes &amp; offer-me) now fire <code>🔥 HIT</code> immediately even if one part is flagged faulty.</li>
+        <li><strong>Slow DDR4 Speed Priority:</strong> Explicit <code>2133 / 2400 / 2666MHz</code> DDR4 is now excluded from gaming <code>manual_max_buy</code> HITs even when it has heatsinks (e.g. Ripjaws V 2400MHz), while <code>3200MHz+</code> kits still trigger HITs.</li>
+        <li><strong>Carousell Chat Speaker Attribution &amp; Context Fix:</strong> Upgraded <code>carousell.py</code> to isolate the active right-hand chat pane (ignoring sidebar previews), strip numeric unread badges from listing titles, and label every bubble <code>[ME (XAVPC)]</code> vs <code>[THEM]</code> vs <code>[SYSTEM]</code> using bubble alignment + <code>last_sender</code>.</li>
       </ul>
 
       <h3>Recent Updates (Dec 11, 2026)</h3>
