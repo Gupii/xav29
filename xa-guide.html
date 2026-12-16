@@ -299,7 +299,7 @@
     </div>
 
     <div class="updated-pill">
-      <strong>Last Updated:</strong> Dec 13, 2026<br />
+      <strong>Last Updated:</strong> Dec 16, 2026<br />
       Auto-synced with every feature change.
     </div>
   </aside>
@@ -377,6 +377,11 @@
             <td><strong>⚡ Assistant</strong></td>
             <td><strong>Model / Voice / Volume / Test</strong></td>
             <td>Switches Gemini model, TTS voice, spoken volume (starts at <strong>20%</strong>), and tests alarm audio.</td>
+          </tr>
+          <tr>
+            <td><strong>💬 Auto &amp; Away</strong></td>
+            <td><strong>🔇 Mute All</strong></td>
+            <td>Master Do-Not-Disturb toggle: silences ALL incoming notification announcements, voice chimes, and Telegram DM relays (zero tokens spent). Also controllable by voice/chat (<code>"mute all notifications"</code>).</td>
           </tr>
           <tr>
             <td><strong>💬 Auto &amp; Away</strong></td>
@@ -545,9 +550,11 @@
       <h3>Telegram Topic Routing</h3>
       <ul>
         <li><strong>Main Feed (pc hardware):</strong> Verified SG desktop PCs, GPUs, CPUs, Motherboards, Gaming RAM, and SSDs.</li>
-        <li><strong>🔥 HITS:</strong> High-margin underpriced flips (verified by Price Rules / Taught Max-Buy / AI 2nd Opinion).</li>
+        <li><strong>🔥 HITS (SG):</strong> High-margin underpriced SG flips (verified by Price Rules / Taught Max-Buy / AI 2nd Opinion / Broken PC Part-Out HITs).</li>
+        <li><strong>🇲🇾 MY HITS:</strong> Dedicated topic exclusively for high-margin HIT deals from Carousell Malaysia (landed SGD).</li>
         <li><strong>Carousell MY:</strong> Malaysian listings with automatic SGD landed cost (forwarder + 9% GST / Pos MY $0 GST).</li>
         <li><strong>FB Marketplace:</strong> Filtered Facebook Marketplace SG PC hardware listings.</li>
+        <li><strong>⚠️ Broken / Specs Unknown:</strong> Faulty/untested listings and vague listings missing concrete model specs (broken PCs with great parts are still valued as working and forwarded to SG or MY HITS if HIT-worthy!).</li>
         <li><strong>Cases / Coolers / PSU / Fans / HDD:</strong> Standalone secondary parts &amp; loose spinning HDDs.</li>
         <li><strong>Debugging / Legacy:</strong> Pre-8th-gen / DDR3 legacy hardware and borderline rejection audits.</li>
         <li><strong>Trial Channel:</strong> Sandbox destination when Trial Mode is active.</li>
@@ -631,6 +638,13 @@
         <li><strong>Scraper changes didn't take effect?</strong> Click <code>■ Scraper</code>, wait 3 seconds, then click <code>▶ Scraper</code> in X.A to reload all Python workers and Ollama.</li>
         <li><strong>Stage 2 AI Advice missing on a card?</strong> Both Stage 1 and Stage 2 are locked to <code>num_ctx=4096</code> so Ollama keeps Gemma 3 27B in one VRAM slot without 2048-token image+prompt overflows or reloads.</li>
         <li><strong>Laptop out of sync?</strong> Run <code>git pull</code> in your laptop's <code>jarvis-assistant</code> folder to pull the latest X.A code (note: run the heavy Carou-Scraper only on your RTX 3090 desktop).</li>
+      </ul>
+
+      <h3>Recent Updates (Dec 16, 2026)</h3>
+      <ul>
+        <li>Added master <strong><code>🔇 Mute All</code> (Do-Not-Disturb)</strong> pill in X.A's <code>💬 Auto &amp; Away</code> tab + voice/Telegram tool (<code>"mute all notifications"</code> / <code>"unmute notifications"</code>) to silence all notification relays with zero tokens spent.</li>
+        <li>Added dedicated <strong>🇲🇾 MY HITS</strong> topic for Malaysia HIT deals (separate from SG HITS).</li>
+        <li>Added dedicated <strong>⚠️ Broken / Specs Unknown</strong> topic — broken PCs with strong components are still valued as working and promoted to SG/MY HITS if part-out value is HIT-worthy.</li>
       </ul>
 
       <h3>Recent Updates (Dec 13, 2026)</h3>
