@@ -299,7 +299,7 @@
     </div>
 
     <div class="updated-pill">
-      <strong>Last Updated:</strong> Dec 17, 2026<br />
+      <strong>Last Updated:</strong> Dec 19, 2026<br />
       Auto-synced with every feature change.
     </div>
   </aside>
@@ -638,6 +638,11 @@
         <li><strong>Scraper changes didn't take effect?</strong> Click <code>■ Scraper</code>, wait 3 seconds, then click <code>▶ Scraper</code> in X.A to reload all Python workers and Ollama.</li>
         <li><strong>Stage 2 AI Advice missing on a card?</strong> Both Stage 1 and Stage 2 are locked to <code>num_ctx=4096</code> so Ollama keeps Gemma 3 27B in one VRAM slot without 2048-token image+prompt overflows or reloads.</li>
         <li><strong>Laptop out of sync?</strong> Run <code>git pull</code> in your laptop's <code>jarvis-assistant</code> folder to pull the latest X.A code (note: run the heavy Carou-Scraper only on your RTX 3090 desktop).</li>
+      </ul>
+
+      <h3>Recent Updates (Dec 19, 2026)</h3>
+      <ul>
+        <li>Fixed SG asking-price parser grabbing title modifiers like <code>"(Optional minus $200 without GPU)"</code> instead of the real <code>S$1,150</code> listing price.</li>
       </ul>
 
       <h3>Recent Updates (Dec 17, 2026)</h3>
