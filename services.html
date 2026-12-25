@@ -3,10 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Xav | Services</title>
-    <!-- FIX: Preload the image into memory with high priority to eliminate slow cut-in -->
+    <title>XAVPC | Services &amp; Pricing</title>
+    <meta name="description" content="Custom PC assembly ($100), Bizgram parts picking (+$25), hardware upgrades, and servicing in Singapore.">
+    <link rel="canonical" href="https://xav29.com/services.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2308080c'/%3E%3Cpath d='M22 20H40L78 80H60Z' fill='%2300f3ff'/%3E%3Cpath d='M60 20H78L40 80H22Z' fill='%23ffffff' opacity='.45'/%3E%3C/svg%3E">
+    <meta property="og:title" content="XAVPC | Services &amp; Pricing">
+    <meta property="og:description" content="Custom PC assembly ($100), Bizgram parts picking (+$25), hardware upgrades, and servicing in Singapore.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xav29.com/services.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Preload the hero image with high priority -->
     <link rel="preload" as="image" href="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1200/v1792653170/Featured.jpg">
     <link rel="stylesheet" href="style.css">
+    <noscript>
+        <style>
+            #entry-overlay { display: none !important; }
+            #intro-text { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
 </head>
 <body class="services-body">
 
@@ -82,8 +98,8 @@
                     <h3>⚙️ How It Works</h3>
                     <ul>
                         <li><strong>Bring Your Own Parts:</strong> You are welcome to supply your own components and desktop.</li>
-                        <li><strong>Shop the Catalog:</strong> Don't have parts yet? Browse our extensive affiliate catalog at bizgram right inside this website to choose the exact hardware upgrades you want.</li>
-                        <li><strong>Next-Day Turnaround:</strong> Drop off your system in the evening (7:00 PM is best!), and it will be fully ready for pickup the very next day at any time you want.</li>
+                        <li><strong>Shop the Catalogue:</strong> Don't have parts yet? Browse our <a href="https://bizgram.com/pricelists/download/606" target="_blank" rel="noopener noreferrer" style="color: #e5c158; text-decoration: underline;">Bizgram affiliate catalogue (PDF)</a> to choose the exact hardware upgrades you want.</li>
+                        <li><strong>Servicing Hours &amp; Availability:</strong> Servicing, drop-offs, and pickups are only available <strong>after 5:00 PM or after 8:00 PM on select days</strong>, with <strong>Wednesdays free all day</strong>. Message us in advance to confirm a slot.</li>
                     </ul>
                 </div>
 
@@ -111,9 +127,18 @@
     </section>
 
     <script>
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                const overlay = document.getElementById("entry-overlay");
+                if (overlay) {
+                    overlay.classList.add("fade-out");
+                    overlay.style.display = "none";
+                }
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", () => {
             const overlay = document.getElementById("entry-overlay");
-            const introLayer = document.getElementById("intro-layer");
             const introText = document.getElementById("intro-text");
             
             requestAnimationFrame(() => {
@@ -122,12 +147,11 @@
 
             setTimeout(() => {
                 overlay.style.display = "none";
-            }, 1000);
+            }, 800);
 
             setTimeout(() => {
-                introLayer.classList.add("darkened");
-                setTimeout(() => introText.classList.add("revealed"), 400);
-            }, 300);
+                introText.classList.add("revealed");
+            }, 350);
 
             document.querySelectorAll('.chap-link').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /xa-guide.html
+Disallow: /ecommerce.html
+Disallow: /lapetitemort.html
+Disallow: /skratworld/
+Disallow: /spotme/
+
+Sitemap: https://xav29.com/sitemap.xml

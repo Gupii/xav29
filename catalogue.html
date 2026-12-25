@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>Xav | Catalogue</title>
-    <!-- Retro Pixel Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>XAVPC | Pre-Built PC Catalogue</title>
+    <meta name="description" content="Browse available pre-built gaming PCs and archived custom builds by XAVPC in Singapore.">
+    <link rel="canonical" href="https://xav29.com/catalogue.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2308080c'/%3E%3Cpath d='M22 20H40L78 80H60Z' fill='%2300f3ff'/%3E%3Cpath d='M60 20H78L40 80H22Z' fill='%23ffffff' opacity='.45'/%3E%3C/svg%3E">
+    <meta property="og:title" content="XAVPC | Pre-Built PC Catalogue">
+    <meta property="og:description" content="Browse available pre-built gaming PCs and archived custom builds by XAVPC in Singapore.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xav29.com/catalogue.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <noscript>
+        <style>#entry-overlay { display: none !important; }</style>
+    </noscript>
 </head>
 <body class="catalogue-body">
 
@@ -34,9 +45,9 @@
         <div class="cat-grid">
             
             <!-- Archived Listing Card 1: High End 1440P PC -->
-            <div class="cat-card archived" onclick="openListingModal('listing-1')">
+            <div class="cat-card archived" role="button" tabindex="0" onclick="openListingModal('listing-1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openListingModal('listing-1');}">
                 <div class="cat-card-img-box">
-                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_800/v1792572586/20261019_041305.jpg" alt="High end 1440P GAMING PC" loading="lazy">
+                    <img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_800/v1792572586/20261019_041305.jpg" alt="High end 1440P GAMING PC" loading="lazy" decoding="async">
                     <div class="cat-card-overlay">
                         <span>View Specs</span>
                     </div>
@@ -52,25 +63,25 @@
     </div>
 
     <!-- Expanded Listing Modal -->
-    <div id="listing-1" class="cat-modal-overlay">
+    <div id="listing-1" class="cat-modal-overlay" role="dialog" aria-modal="true" aria-label="High end 1440P GAMING PC details">
         <div class="cat-modal-content">
-            <button class="cat-close-btn" onclick="closeListingModal('listing-1', event)">&times;</button>
+            <button type="button" class="cat-close-btn" aria-label="Close listing details" onclick="closeListingModal('listing-1', event)">&times;</button>
             
             <!-- Lag-Free GPU Accelerated Gallery -->
             <div class="cat-gallery-section">
-                <button class="cat-nav-btn left" onclick="moveCatSlide(-1)">&#10094;</button>
-                <button class="cat-nav-btn right" onclick="moveCatSlide(1)">&#10095;</button>
+                <button type="button" class="cat-nav-btn left" aria-label="Previous photo" onclick="moveCatSlide(-1)">&#10094;</button>
+                <button type="button" class="cat-nav-btn right" aria-label="Next photo" onclick="moveCatSlide(1)">&#10095;</button>
                 
                 <div class="cat-carousel-viewport">
-                    <div class="cat-carousel-track" id="catTrack">
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572586/20261019_041305.jpg" alt="PC Angle 1"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572594/20261019_041251.jpg" alt="PC Angle 2"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572557/photo_2026-10-19_01-38-13.jpg" alt="PC Angle 3"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572610/photo_2026-10-21_16-48-55.jpg" alt="PC Angle 4"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572609/photo_2026-10-21_16-48-57.jpg" alt="PC Angle 5"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572611/photo_2026-10-21_16-48-54.jpg" alt="PC Angle 6"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572612/photo_2026-10-21_16-48-53.jpg" alt="PC Angle 7"></div>
-                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572613/photo_2026-10-21_16-48-42.jpg" alt="PC Angle 8"></div>
+                    <div class="cat-carousel-track">
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572586/20261019_041305.jpg" alt="PC Angle 1" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572594/20261019_041251.jpg" alt="PC Angle 2" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572557/photo_2026-10-19_01-38-13.jpg" alt="PC Angle 3" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572610/photo_2026-10-21_16-48-55.jpg" alt="PC Angle 4" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572609/photo_2026-10-21_16-48-57.jpg" alt="PC Angle 5" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572611/photo_2026-10-21_16-48-54.jpg" alt="PC Angle 6" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572612/photo_2026-10-21_16-48-53.jpg" alt="PC Angle 7" loading="lazy" decoding="async"></div>
+                        <div class="cat-slide"><img src="https://res.cloudinary.com/bqio04wg/image/upload/q_auto,f_auto,w_1000/v1792572613/photo_2026-10-21_16-48-42.jpg" alt="PC Angle 8" loading="lazy" decoding="async"></div>
                     </div>
                 </div>
             </div>
@@ -121,10 +132,20 @@
     </div>
 
     <script>
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) {
+                const overlay = document.getElementById("entry-overlay");
+                if (overlay) {
+                    overlay.classList.add("fade-out");
+                    overlay.style.display = "none";
+                }
+            }
+        });
+
         document.addEventListener("DOMContentLoaded", () => {
             const overlay = document.getElementById("entry-overlay");
             requestAnimationFrame(() => overlay.classList.add("fade-out"));
-            setTimeout(() => overlay.style.display = "none", 1000);
+            setTimeout(() => overlay.style.display = "none", 800);
         });
 
         function transitionToHome(e) {
@@ -137,36 +158,54 @@
             setTimeout(() => window.location.href = "index.html", 400);
         }
 
+        let activeModal = null;
         let catSlideIndex = 0;
-        const totalCatSlides = 8; 
 
         function openListingModal(modalId) {
             const modal = document.getElementById(modalId);
+            if (!modal) return;
+            activeModal = modal;
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; 
-            catSlideIndex = 0; updateCatGallery();
+            document.body.style.overflow = 'hidden';
+            catSlideIndex = 0;
+            updateCatGallery();
         }
 
         function closeListingModal(modalId, event) {
-            if(event) event.stopPropagation();
-            document.getElementById(modalId).classList.remove('active');
-            document.body.style.overflow = 'auto';
+            if (event) event.stopPropagation();
+            const modal = modalId ? document.getElementById(modalId) : activeModal;
+            if (modal) modal.classList.remove('active');
+            activeModal = null;
+            document.body.style.overflow = '';
         }
 
         function moveCatSlide(direction) {
-            catSlideIndex = (catSlideIndex + direction + totalCatSlides) % totalCatSlides;
+            if (!activeModal) return;
+            const totalSlides = activeModal.querySelectorAll('.cat-slide').length;
+            if (!totalSlides) return;
+            catSlideIndex = (catSlideIndex + direction + totalSlides) % totalSlides;
             updateCatGallery();
         }
 
         function updateCatGallery() {
-            document.getElementById('catTrack').style.transform = `translate3d(-${catSlideIndex * 100}%, 0, 0)`;
+            if (!activeModal) return;
+            const track = activeModal.querySelector('.cat-carousel-track');
+            if (track) {
+                track.style.transform = `translate3d(-${catSlideIndex * 100}%, 0, 0)`;
+            }
         }
 
-        window.onclick = function(event) {
+        window.addEventListener('click', (event) => {
             if (event.target.classList.contains('cat-modal-overlay')) {
-                event.target.classList.remove('active'); document.body.style.overflow = 'auto';
+                closeListingModal(event.target.id);
             }
-        };
+        });
+
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && activeModal) {
+                closeListingModal(activeModal.id);
+            }
+        });
     </script>
 </body>
 </html>
