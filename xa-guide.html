@@ -642,6 +642,7 @@
 
       <h3>Recent Updates (Dec 30, 2026)</h3>
       <ul>
+        <li>Turbo-tuned SG Carousell sweep cadence (<code>bot.py</code> 5s → 3s rest, faster card selector timeout) and tightened Pushover thumbnail fetch timeout (4s → 1.5s) for faster SG HIT alarm delivery.</li>
         <li>Grounded Stage 1's <code>Faulty / Untested</code> flag against explicit defect/untested keywords so working items (e.g. <code>"Only test can boot then put back box"</code>) are never misplaced into Broken/Unknown; added workstation GPU (<code>RTX 6000 Blackwell</code>, <code>Quadro</code>, <code>EPYC</code>, <code>Threadripper</code>) &amp; capacity recognition to stop valid hardware hitting <code>Specs Unknown</code>; blocked clothing/fashion spam, <code>SSK</code> USB thumb-drive SSDs, and proprietary Apple MacBook blade SSDs.</li>
         <li>Stopped capacity-less <code>RAM: DDR5</code> / <code>DDR4</code> spec lines (e.g. motherboard <code>"Memory: Supports DDR5 RAM"</code>, <code>"CPU support:"</code>, <code>"Integrated heatsinks"</code>) from being valued as included RAM kits and triggering false motherboard HITs.</li>
         <li>Hard-blocked <strong><code>*BOX+ACCESSORIES ONLY*</code> / <code>BOX AND ACCESSORIES ONLY</code> / <code>EMPTY BOX</code></strong> listings before Stage 1.</li>
